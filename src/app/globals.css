@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/*  Design tokens                                                             */
+/*  Every value here becomes a Tailwind utility (bg-navy-900, text-gold-500,  */
+/*  font-display, shadow-card, ...). Change the brand in one place.           */
+/* -------------------------------------------------------------------------- */
+
+@theme {
+  /* Brand — Navy */
+  --color-navy-50: #f0f4fa;
+  --color-navy-100: #dce5f2;
+  --color-navy-200: #b9cae4;
+  --color-navy-300: #8ba6cf;
+  --color-navy-400: #5b7db5;
+  --color-navy-500: #3a5d98;
+  --color-navy-600: #2a477c;
+  --color-navy-700: #1f3663;
+  --color-navy-800: #15274b;
+  --color-navy-900: #0c1a36;
+  --color-navy-950: #070f22;
+
+  /* Brand — Gold (accent, use sparingly) */
+  --color-gold-50: #fbf8ef;
+  --color-gold-100: #f5edd6;
+  --color-gold-200: #ebd9a9;
+  --color-gold-300: #dfc175;
+  --color-gold-400: #d1a94e;
+  --color-gold-500: #c09238;
+  --color-gold-600: #a4772d;
+  --color-gold-700: #845b27;
+
+  /* Neutrals */
+  --color-ink: #0f172a;
+  --color-muted: #5b6478;
+  --color-line: #e4e8f0;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f7f8fb;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+
+  --text-display: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+
+  /* Shape & depth */
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(12 26 54 / 0.04), 0 8px 24px -8px rgb(12 26 54 / 0.12);
+  --shadow-elevated: 0 2px 4px rgb(12 26 54 / 0.06), 0 24px 48px -16px rgb(12 26 54 / 0.24);
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --spacing-header: 5rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--spacing-header);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-navy-900);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-200);
+    color: var(--color-navy-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Reusable utilities                                                        */
+/* -------------------------------------------------------------------------- */
+
+/* Small uppercase label with a gold rule, used above section headings. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+
+  &::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background-color: currentColor;
+  }
+}
+
+/* Thin gold gradient divider. */
+@utility gold-rule {
+  height: 1px;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold-400),
+    transparent
+  );
+}
